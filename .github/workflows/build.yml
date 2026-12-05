@@ -63,5 +63,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: tiShare-Setup-v${{ env.RAW_VERSION }}.exe
-          path: dist/tiShare Setup *.exe
+          path: dist/tiShare-Setup-*.exe
           if-no-files-found: 'error'
