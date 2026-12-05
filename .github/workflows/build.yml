@@ -64,7 +64,7 @@ jobs:
           ls dist/
       - name: rename artifact
         run: |
-          mv dist/tiShare-Setup-*.exe "dist/tiShare-Setup-v$RAW_VERSION.exe"
+          mv dist/tiShare-Setup-*.exe "dist/tiShare-Setup-v$env:RAW_VERSION.exe"
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
