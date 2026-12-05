@@ -36,7 +36,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: tiShare-v${{ env.RAW_VERSION }}.AppImage
-          path: dist/tiShare-*.AppImage
+          path: dist/tiShare-v${{ env.RAW_VERSION }}.AppImage
           if-no-files-found: 'error'
 
   build-win-x64:
@@ -63,5 +63,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: tiShare-Setup-v${{ env.RAW_VERSION }}.exe
-          path: dist/tiShare Setup *.exe
+          path: dist/tiShare-Setup-v${{ env.RAW_VERSION }}.exe
           if-no-files-found: 'error'
