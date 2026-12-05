@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Get raw version
         run: |
-          RAW_VERSION=${GITHUB_REF_NAME/v/}
+          RAW_VERSION=$(printf "%s" "$GITHUB_REF_NAME" | sed "s/^v//")
           echo $RAW_VERSION
           echo "RAW_VERSION=$RAW_VERSION" >> $GITHUB_ENV
       - name: Setup Node.js
@@ -32,11 +32,14 @@ jobs:
         run: |
           npm run build
           ls dist/
+      - name: rename artifact
+        run: |
+          mv dist/tiShare-*.AppImage "dist/tiShare-v$RAW_VERSION.AppImage"
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
           name: tiShare-v${{ env.RAW_VERSION }}.AppImage
-          path: dist/tiShare-*.AppImage
+          path: dist/tiShare-v${{ env.RAW_VERSION }}.AppImage
           if-no-files-found: 'error'
 
   build-win-x64:
@@ -59,9 +62,12 @@ jobs:
         run: |
           npm run build
           ls dist/
+      - name: rename artifact
+        run: |
+          mv dist/tiShare-Setup-*.exe "dist/tiShare-Setup-v$env:RAW_VERSION.exe"
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
           name: tiShare-Setup-v${{ env.RAW_VERSION }}.exe
-          path: dist/tiShare Setup *.exe
+          path: dist/tiShare-Setup-v${{ env.RAW_VERSION }}.exe
           if-no-files-found: 'error'
